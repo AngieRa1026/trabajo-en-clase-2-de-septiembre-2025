@@ -11,6 +11,7 @@ public class Universidad {
             opt = uni.menu(sc);
             switch (opt) {
               case 1: uni.solicitarInformacion(sc, estudiantes); break;
+              case 5: uni.listarEstudiantes(estudiantes); break;
             
                 default: opt = -1;
             }
@@ -30,6 +31,20 @@ public class Universidad {
         System.out.println("###########################");
         opt = sc.nextInt();
         return opt;
+    }
+
+    public void listarEstudiantes(String[][] estudiantes){
+        for(int f=0;f<estudiantes.length;f++){
+            if (estudiantes[f][0] !=null) {
+                this.imprimir(Long.parseLong(estudiantes[f][0]),
+                estudiantes[f][1],
+                estudiantes[f][2],
+                Double.parseDouble(estudiantes[f][3]),
+                Double.parseDouble(estudiantes[f][4]),
+                Double.parseDouble(estudiantes[f][5]),
+                Double.parseDouble(estudiantes[f][6])),
+            }
+        }
     }
     
     public static void solicitarInformacion(Scanner sc, String[][] estudiantes){
